@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hinglish Sentiment Analysis</title>
+    <meta name="description" content="AI-powered sentiment analysis for Hinglish, Hindi, and English text.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Background elements -->
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+
+    <main class="container">
+        <header class="header">
+            <h1 class="title">Neuro<span>Sent</span></h1>
+            <p class="subtitle">AI-powered sentiment analysis for Hinglish, English, and Hindi text.</p>
+        </header>
+
+        <section class="app-card glass-panel">
+            <form id="sentiment-form" class="input-form">
+                <div class="input-wrapper">
+                    <label for="text-input" class="sr-only">Enter text to analyze</label>
+                    <textarea 
+                        id="text-input" 
+                        placeholder="Type some text here... (e.g. 'Yeh movie bohot achhi thi!')" 
+                        maxlength="500"
+                        required
+                    ></textarea>
+                    <div class="char-counter"><span id="char-count">0</span>/500</div>
+                </div>
+                
+                <button type="submit" id="analyze-btn" class="primary-btn">
+                    <span class="btn-text">Analyze Sentiment</span>
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    <div class="loader" id="btn-loader" style="display: none;"></div>
+                </button>
+            </form>
+
+            <div id="result-container" class="result-container hidden">
+                <div class="result-header">
+                    <h2>Analysis Result</h2>
+                    <button class="icon-btn" id="reset-btn" aria-label="Reset">
+                        <i class="fa-solid fa-arrow-rotate-right"></i>
+                    </button>
+                </div>
+                
+                <div class="sentiment-box" id="sentiment-box">
+                    <div class="sentiment-icon" id="sentiment-icon">
+                        <i class="fa-regular fa-face-smile"></i>
+                    </div>
+                    <div class="sentiment-details">
+                        <h3 id="sentiment-label">Positive</h3>
+                        <div class="confidence-bar-wrapper">
+                            <div class="confidence-bar" id="confidence-bar"></div>
+                        </div>
+                        <p class="confidence-text"><span id="confidence-score">99.2</span>% Confidence</p>
+                    </div>
+                </div>
+
+                <div id="warning-box" class="warning-box hidden">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <span id="warning-text">Warning text</span>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>Powered by XLM-RoBERTa Custom Multi-Lingual Model</p>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
